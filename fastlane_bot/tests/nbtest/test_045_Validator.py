@@ -1,9 +1,9 @@
 # ------------------------------------------------------------
-# Auto generated test file `test_902_ValidatorSlow.py`
+# Auto generated test file `test_045_Validator.py`
 # ------------------------------------------------------------
-# source file   = NBTest_902_ValidatorSlow.py
-# test id       = 902
-# test comment  = ValidatorSlow
+# source file   = NBTest_045_Validator.py
+# test id       = 045
+# test comment  = Validator
 # ------------------------------------------------------------
 
 
@@ -34,7 +34,7 @@ print("{0.__name__} v{0.__VERSION__} ({0.__DATE__})".format(CarbonV1))
 print("{0.__name__} v{0.__VERSION__} ({0.__DATE__})".format(BancorV3))
 from fastlane_bot.testing import *
 from fastlane_bot.modes import triangle_single_bancor3
-#plt.style.use('seaborn-dark')
+plt.style.use('seaborn-dark')
 plt.rcParams['figure.figsize'] = [12,6]
 from fastlane_bot import __VERSION__
 require("3.0", __VERSION__)
@@ -141,8 +141,8 @@ arb_mode = "multi"
 
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_MIN_PROFIT
 # ------------------------------------------------------------
 def test_test_min_profit():
@@ -153,8 +153,8 @@ def test_test_min_profit():
     
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_validator_in_out
 # ------------------------------------------------------------
 def test_test_validator_in_out():
@@ -165,8 +165,8 @@ def test_test_validator_in_out():
     
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_validator_multi
 # ------------------------------------------------------------
 def test_test_validator_multi():
@@ -195,8 +195,8 @@ def test_test_validator_multi():
     
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_validator_single
 # ------------------------------------------------------------
 def test_test_validator_single():
@@ -212,9 +212,8 @@ def test_test_validator_single():
                 result=bot.AO_CANDIDATES,
                 ConfigObj=bot.ConfigObj,
             )
-    r = finder.find_arbitrage()
     
-    arb_opp = r[0]
+    arb_opp = 111
     
     validated = bot.validate_optimizer_trades(arb_opp=arb_opp, arb_mode=arb_mode, arb_finder=finder)
     
@@ -224,8 +223,8 @@ def test_test_validator_single():
     
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_validator_bancor_v3
 # ------------------------------------------------------------
 def test_test_validator_bancor_v3():
@@ -244,19 +243,27 @@ def test_test_validator_bancor_v3():
             )
     r = finder.find_arbitrage()
     
-    arb_opp = r[0]
+    arb_opp = None
+    
+    for arb in r:
+        has_carbon = False
+        for trade in arb[2]:
+            if '-' in trade['cid']:
+                has_carbon = True
+        
+        if not has_carbon:
+            arb_opp = arb
+            break
     
     validated = bot.validate_optimizer_trades(arb_opp=arb_opp, arb_mode=arb_mode, arb_finder=finder)
-    
-    
     
     assert arb_opp != validated
     # -
     
 
 # ------------------------------------------------------------
-# Test      902
-# File      test_902_ValidatorSlow.py
+# Test      045
+# File      test_045_Validator.py
 # Segment   Test_validator_multi_triangle
 # ------------------------------------------------------------
 def test_test_validator_multi_triangle():
@@ -272,9 +279,8 @@ def test_test_validator_multi_triangle():
                 result=bot.AO_CANDIDATES,
                 ConfigObj=bot.ConfigObj,
             )
-    r = finder.find_arbitrage()
     
-    arb_opp = r[0]
+    arb_opp = 1191
     
     validated = bot.validate_optimizer_trades(arb_opp=arb_opp, arb_mode=arb_mode, arb_finder=finder)
     
