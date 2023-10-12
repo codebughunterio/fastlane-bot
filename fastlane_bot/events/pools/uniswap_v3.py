@@ -6,7 +6,7 @@ Contains the pool class for Uniswap v3. This class is responsible for handling U
 Licensed under MIT
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+from typing import Dict, Any, List
 
 from web3.contract import Contract
 
@@ -35,7 +35,7 @@ class UniswapV3Pool(Pool):
         Check if an event matches the format of a Uniswap v3 event.
         """
         event_args = event["args"]
-        return "sqrtPriceX96" in event_args and event["address"] in uniswap_v3_pools
+        return "sqrtPriceX96" in event_args and event["address"] in uniswap_v3_pools and "protocolFeesToken0" not in event_args
 
     def update_from_event(
         self, event_args: Dict[str, Any], data: Dict[str, Any]
@@ -64,7 +64,7 @@ class UniswapV3Pool(Pool):
         return data
 
     def update_from_contract(
-        self, contract: Contract, tenderly_fork_id: str = None, w3_tenderly: Any = None, w3: Any = None
+        self, contract: Contract, tenderly_fork_id: str = None, w3_tenderly: Any = None, w3: Any = None, tenderly_exchanges: List[str] = None
     ) -> Dict[str, Any]:
         """
         See base class.
